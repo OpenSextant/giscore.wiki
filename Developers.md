@@ -12,6 +12,10 @@ sonatype for central ASAP.
 You *can* use this build to publish to a local repository as is by modifying the ivy.settings
 file. 
 
+### Logging ###
+
+Please only use slf4j when logging in the code. This allows users of the code to plug into other logging frameworks seamlessly. We might have to reconsider this when log4j 2.0 is finally available with a connector to slf4j but not right now.
+
 ### Versions and Packages ###
 
 Note that for the public release the version was bumped to 2.0.x and the java package
