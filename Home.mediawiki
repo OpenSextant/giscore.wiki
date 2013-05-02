@@ -129,7 +129,7 @@ public void testWriteReferencePointOutput(File shapeOutputDir) throws Exception 
 
 === KML  ===
 
-[[http://www.google.com/earth/index.html Google Earth]] data also known as [[KML]] data can likewise be created with GISFactory for most basic KML needs. Elements such as Placemark, GroundOverlay, NetworkLink, Point, LineString, Polygon, IconStyle, ListStyle, Schema, etc. are supported in addition to Google's gx: KML extensions.
+[http://www.google.com/earth/index.html Google Earth] data also known as [[KML]] data can likewise be created with GISFactory for most basic KML needs. Elements such as Placemark, GroundOverlay, NetworkLink, Point, LineString, Polygon, IconStyle, ListStyle, Schema, etc. are supported in addition to Google's gx: KML extensions.
 
 :IGISInputStream kis = GISFactory.getInputStream(DocumentType.KML, is)
 :IGISOutputStream kos = GISFactory.getOutputStream(DocumentType.KML, os)
