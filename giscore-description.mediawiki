@@ -1,0 +1,21 @@
+== Description  ==
+
+'''GIScore''' provides the capability to perform streaming input and output of data from different file formats with an emphasis on GIS file formats&nbsp;such as ESRI Shapefiles or geo-databases (GDB) and&nbsp;[[KML|Google Earth KML/KMZ]]. As time went on it was extended to include other record oriented formats that included GIS information such as WKT, GeoRSS and GeoAtom. Additionally it has proven useful to support some non-GIS formats such as&nbsp;Dbf and CSV. 
+
+GIScore provides the mediation between these file formats by converting each format to an internal normalized form. 
+
+GIScore was created to overcome the perceived problems in prior projects related to the use of in-memory representations of data. In-memory models have many advantages in terms of ease of use and speed, but lack the ability to deal with large data sets. '''GIScore tries to straddle both of these worlds by providing good performance with modest data set sizes while addressing the ability to deal with arbitrary data set sizes'''. 
+
+The ideal for GIScore was that the object model would be agnostic of the underlying file formats. This is at best unrealistic and factually seemed impossible. GIScore chooses to make the library representative of the richest set of the underlying libraries and ignore features of the object model when a library cannot represent a given feature for a specific implementation. This is one of a number of choices, but one that seemed best to the author, and better than choosing only the common features of each. 
+
+GIScore started as a MITRE developed software library written in Java. 
+
+== Foreign Language Capabilities ==
+
+GIScore supports standard GIS data formats ([[KML]], CSV, Shape, OGC Well-Known Text (WKT), GDB, GeoRSS, GeoAtom) so any foreign language support is dependent on what these data formats support. For XML sources ([[KML]], GeoRss, GeoAtom) GIScore API supports non UTF-8 encoding for non-ASCII characters.
+
+== Pluses ==
+
+Uses StAX (STreaming API for XML processing) to process XML an element at a time so sources larger than those than that can fit into memory can easily be read and written to.<BR>
+Likewise, a similar InputStream/OutputStream pipeline is designed for handling large shape files so a (relatively) small memory footprint is needed for GIScore.
+
