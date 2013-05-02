@@ -1,3 +1,4 @@
+
 For better or worse the giscore factory methods use variable argument lists. This makes it hard to understand the calling sequences. The following explain the calling sequence for each document type. For each of the following, the call is assumed to be of the form: 
 <pre>GISFactory.getInputStream(DocumentType.&lt;TYPE&gt;,&lt;inputStream&gt;,arguments...) for the Input cases below or
 GISFactory.getOutputStream(DocumentType.&lt;TYPE&gt;,&lt;outputStream&gt;,arguments...) for the Output cases below
