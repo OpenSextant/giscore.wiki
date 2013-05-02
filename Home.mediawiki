@@ -10,6 +10,11 @@ The ideal for GIScore was that the object model would be agnostic of the underly
 
 GIScore started as a MITRE developed software library written in Java. 
 
+== Links ==
+
+* A [[reference]] to the document types used in GIScore
+* A [[developers]] page contains information about integration points and builds
+
 == Foreign Language Capabilities ==
 
 GIScore supports standard GIS data formats ([[KML]], CSV, Shape, OGC Well-Known Text (WKT), GDB, GeoRSS, GeoAtom) so any foreign language support is dependent on what these data formats support. For XML sources ([[KML]], GeoRss, GeoAtom) GIScore API supports non UTF-8 encoding for non-ASCII characters.
