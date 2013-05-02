@@ -225,10 +225,6 @@ This second example loads a KML resource which includes NetworkLinks. This examp
       });
 
 == Other Useful Reference Material ==
-*[[KML Design Tips and Tricks|KML Design Tips and Tricks]] 
-*[[KML Software]]
-*[[KML Metadata Proposal]]
-*[[Google Earth|Google Earth]]
 *[http://www.opengeospatial.org/standards/kml KML's official documentation (OGC)]
 *[http://code.google.com/apis/kml/documentation/ Google's KML documentation] 
 *[http://www.google.com/support/forum/p/earth?hl=en Google Earth/KML Help/How-To Forum]
