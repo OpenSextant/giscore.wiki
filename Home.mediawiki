@@ -14,7 +14,7 @@ GIScore started as a MITRE developed software library written in Java.
 
 * A [[reference]] to the document types used in GIScore
 * A [[developers]] page contains information about integration points and builds
-* [[dependencies]] information for FileGDB use
+* Information on [[FileGDB dependencies]]
 
 == Foreign Language Capabilities ==
 
