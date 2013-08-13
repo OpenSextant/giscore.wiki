@@ -1,16 +1,11 @@
 ## Building ##
 
-Copy the file local.example.properties to local.properties and (if required) set the 
-proxy properties to appropriate values for your local environment. Setup an ivy.properties
-file in your home directory with an appropriate maven repository. We strongly encourage you
-to have a local maven proxy server to cache artifacts if you don't already have one. 
+Modify properties in your gradle.properties, in particular setting the 
+proxy properties to appropriate values for your local environment.  
 
-The build is currently not finalized as this has just been pushed to GitHub and is still
-basically set up for our internal publishing. It will be converted to publish to 
-sonatype for central ASAP.  
+The build is a gradle build that is setup to publish primarily to Maven central. The destination is controlled by the gradle.properties variables: ospubLocaldest. If unset it goes to sonatype and either a snapshot or staging server depending on the version number provided.
 
-You *can* use this build to publish to a local repository as is by modifying the ivy.settings
-file. 
+If it is set then you'll go to the given server such as an Artifactory or Nexus server. The username and password can be provided with ospubUsername and ospubPassword.
 
 ### Logging ###
 
