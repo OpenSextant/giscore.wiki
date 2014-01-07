@@ -14,6 +14,5 @@ Download version 1.3 and put the bin64 library on the LD_LIBRARY_PATH. No other 
 
 ## MacOS
 
-The binaries have not been created for MacOS yet. 
-
+Download version 1.3 and put the bin64 library on the DYLD_LIBRARY_PATH. No other dependencies are required.
 
