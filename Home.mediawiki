@@ -202,11 +202,24 @@ Here are the few lines of Java code to generate the above KML:
 
 The following snippet of code uses the convenience methods to fetch all features from a given KML resource then recursively load features from any NetworkLinks. This is fine when it is known that the number of features and network links is relatively small and fits into memory. If, however, the number of elements might be very large and might need to process items one at a time with a strategy to abort if user chooses then the second approach should be used. There is a user-settable limit in KmlReader to restrict the number of network links and prevent recursively loading a deeply nested super-overlay like KML resource.
 
+<source lang="java">
  File file = new File("placemarks.kmz");
  KmlReader reader = new KmlReader(file);
  List<IGISObject> features = reader.readAll();
  List<IGISObject> linkedFeatures = reader.importFromNetworkLinks();
  List<URI> networkLinks = reader.getNetworkLinks();
+</source>
+
+The preferred mechanism to read KML features is using the KmlReader.read() method to read one feature (i.e. Placemark) at a time.
+
+<source lang="java">
+URL url = new URL(...);
+KmlReader reader = new KmlReader(url);
+// read all features from KML
+for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
+  // do something with the gis object; e.g. check for Placemark, NetworkLink, etc.
+}
+</source>
 
 ==== Handling NetworkLinks ====
 
