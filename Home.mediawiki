@@ -157,38 +157,6 @@ While most deprecated and deleted features from older KML specs are implemented 
 :For example a 'parent' element or attribute appearing in the Schema element is a legacy non-XML Schema compliant mechanism in KML 2.0 to alias KML features with user-defined element names also with user-defined child elements. This is correctly handled in import in that aliased elements are converted to Placemarks to be valid KML but the metadata is not auto-converted to ''ExtendedData'' fields.
 While some fine-grain customization may be lost or incomplete as in a few less common cases (e.g. NetworkLinkControl, Model, etc.), the core geospatial and temporal data is preserved in a common representation. The feature structure can be exported to standard formats (or user-defined ones) once the common representation is created programmatically or imported from existing sources.
 
-==== Handling NetworkLinks ====
-
-GIScore hase level methods to manage network link content and fetch contents of a Network Link feature by feature.  It transparently handles absolute and relative links within both KML and KMZ files such that a referenced KML file within a KMZ with a relative link will be traversed automatically.
-
-<source lang="java">
-URL url = new URL(...);
-KmlReader reader = new KmlReader(url);
-// read all features from KML
-for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
-  // do something with the gis object; e.g. check for placemark, NetworkLink, etc.
-}
-// get list of network links that were retrieved from step above
-List<URI> networkLinks = reader.getNetworkLinks();
-if (!networkLinks.isEmpty()) {    
-  // Now import features from all referenced network links.
-  // if Networklinks have nested network links then they will be added to end
-  // of the list and processed one after another. The handleEvent() callback method
-  // below will be called with each feature (i.e. Placemark, GroundOverlay, etc.)
-  // as it is processed in the target KML resources.
-  reader.importFromNetworkLinks(
-      new KmlReader.ImportEventHandler() {
-            public boolean handleEvent(UrlRef ref, IGISObject gisObj)
-        {
-            // if gisObj instanceOf Feature, GroundOverlay, etc.
-            // do something with the gisObj
-            // return false to abort the recursive network link parsing
-            return true;
-        }
-     });
-}
-</source>
-
 ==== Writing KML with gx: extensions ====
 
 Here is KML with elements in the Google extension namespace marked with the ''gx:'' prefix.
@@ -240,22 +208,39 @@ The following snippet of code uses the convenience methods to fetch all features
  List<IGISObject> linkedFeatures = reader.importFromNetworkLinks();
  List<URI> networkLinks = reader.getNetworkLinks();
 
-This second example loads a KML resource which includes NetworkLinks. This examples uses a callback ''ImportEventHandler'' to handle each of the features of the imported features. If the callback ''handleEvent()'' method returns false then recursion is aborted no more NetworkLink features are added.
+==== Handling NetworkLinks ====
 
- KmlReader reader = new KmlReader(new URL("<nowiki>http://kml-samples.googlecode.com/svn/trunk/kml/NetworkLink/visibility.kml</nowiki>"))
- for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
-    if (gisObj instanceOf Feature) {
-      checkFeature(gisObj);
-    }
- }
- reader.importFromNetworkLinks(
- 	new KmlReader.ImportEventHandler() {
-                public boolean handleEvent(UrlRef ref, IGISObject gisObj)
- 			{
-                    		checkFeature(gisObj);
-                  		return true;
-                	}
-      });
+GIScore hase level methods to manage network link content and fetch contents of a Network Link feature by feature.  It transparently handles absolute and relative links within both KML and KMZ files such that a referenced KML file within a KMZ with a relative link will be traversed automatically.
+
+Example below loads a KML resource presumably including NetworkLinks. This example uses a callback ''ImportEventHandler'' to handle each of the features of the imported features. If the callback ''handleEvent()'' method returns false then recursion is aborted no more NetworkLink features are parsed.
+
+<source lang="java">
+URL url = new URL(...);
+KmlReader reader = new KmlReader(url);
+// read all features from KML
+for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
+  // do something with the gis object; e.g. check for placemark, NetworkLink, etc.
+}
+// get list of network links that were retrieved from step above
+List<URI> networkLinks = reader.getNetworkLinks();
+if (!networkLinks.isEmpty()) {    
+  // Now import features from all referenced network links.
+  // if Networklinks have nested network links then they will be added to end
+  // of the list and processed one after another. The handleEvent() callback method
+  // below will be called with each feature (i.e. Placemark, GroundOverlay, etc.)
+  // as it is processed in the target KML resources.
+  reader.importFromNetworkLinks(
+      new KmlReader.ImportEventHandler() {
+            public boolean handleEvent(UrlRef ref, IGISObject gisObj)
+        {
+            // if gisObj instanceOf Feature, GroundOverlay, etc.
+            // do something with the gisObj
+            // return false to abort the recursive network link parsing
+            return true;
+        }
+     });
+}
+</source>
 
 == Other Useful Reference Material ==
 *[http://www.opengeospatial.org/standards/kml KML's official documentation (OGC)]
