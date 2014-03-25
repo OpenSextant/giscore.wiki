@@ -223,7 +223,7 @@ for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
 
 ==== Handling NetworkLinks ====
 
-GIScore hase level methods to manage network link content and fetch contents of a Network Link feature by feature.  It transparently handles absolute and relative links within both KML and KMZ files such that a referenced KML file within a KMZ with a relative link will be traversed automatically.
+GIScore has level methods to manage network link content and fetch contents of a Network Link feature by feature.  It transparently handles absolute and relative links within both KML and KMZ files such that a referenced KML file within a KMZ with a relative link will be traversed automatically.
 
 Example below loads a KML resource presumably including NetworkLinks. This example uses a callback ''ImportEventHandler'' to handle each of the features of the imported features. If the callback ''handleEvent()'' method returns false then recursion is aborted no more NetworkLink features are parsed.
 
