@@ -135,7 +135,7 @@ public void testWriteReferencePointOutput(File shapeOutputDir) throws Exception 
 :IGISInputStream kis = GISFactory.getInputStream(DocumentType.KML, is)
 :IGISOutputStream kos = GISFactory.getOutputStream(DocumentType.KML, os)
 
-=== Writing KML ===
+==== Writing KML ====
 
 The following example creates a basic KML file.
 
@@ -185,7 +185,7 @@ While most deprecated and deleted features from older KML specs are implemented 
 :For example a 'parent' element or attribute appearing in the Schema element is a legacy non-XML Schema compliant mechanism in KML 2.0 to alias KML features with user-defined element names also with user-defined child elements. This is correctly handled in import in that aliased elements are converted to Placemarks to be valid KML but the metadata is not auto-converted to ''ExtendedData'' fields.
 While some fine-grain customization may be lost or incomplete as in a few less common cases (e.g. NetworkLinkControl, Model, etc.), the core geospatial and temporal data is preserved in a common representation. The feature structure can be exported to standard formats (or user-defined ones) once the common representation is created programmatically or imported from existing sources.
 
-==== Writing KML with gx: extensions ====
+===== Writing KML with gx: extensions =====
 
 Here is KML with elements in the Google extension namespace marked with the ''gx:'' prefix.
 In this example is a Track element representing a single entity with multiple time-tagged
