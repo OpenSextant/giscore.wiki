@@ -135,6 +135,34 @@ public void testWriteReferencePointOutput(File shapeOutputDir) throws Exception 
 :IGISInputStream kis = GISFactory.getInputStream(DocumentType.KML, is)
 :IGISOutputStream kos = GISFactory.getOutputStream(DocumentType.KML, os)
 
+=== Writing KML ===
+
+The following example creates a basic KML file.
+
+<source lang="java">
+FileOutputStream out = new FileOutputStream(new File("HelloKml.kml"));
+KmlOutputStream kos = new KmlOutputStream(out, "UTF-8");
+Feature f = new Feature();
+f.setName("London, UK");
+f.setGeometry(new Point(51.500152, -0.126236));
+kos.write(f);
+kos.close();
+</source>
+
+This code would produce the following KML file:
+
+<source lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Placemark>
+	<name>London, UK</name>
+	<Point>
+		<coordinates>-0.126236,51.500152</coordinates>
+	</Point>
+</Placemark>
+</kml>
+</source>
+
 Support for creating KMZ output streams need to create ''KmzOutputStream'' object explicitly and use <tt>addEntry()</tt> to add files as entries to the KMZ (ZIP) output stream.
 
 <pre>
