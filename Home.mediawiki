@@ -194,6 +194,8 @@ then set preference (or hint) whether want circle drawn as Polygons, LinearRing 
 Point center = new Point(49.00934, 2.54808); // lat, lon
 Geodetic2DPoint pt = center.asGeodetic2DPoint();
 KmlOutputStream kos = new KmlOutputStream(new FileOutputStream("out.kml"));
+// You can also set the number of line segments for each circle
+// kos.setNumberCirclePoints(64) // default = 32
 final double MILES_TO_METERS = 1609.34;
 double radius = 3 * MILES_TO_METERS; // radius must be in meters
 Circle circle = new Circle(pt, radius);
