@@ -188,16 +188,16 @@ While some fine-grain customization may be lost or incomplete as in a few less c
 ===== Writing a circle of given radius around a point =====
 
 Creating a circle in KML using Giscore is simple. You can set the center point and radius
-then set preference (or hint) whether want circle drawn as Polygons, LinearRing or LineString.
+then set preference (or hint) whether you want circle generated as Polygons, LinearRing or LineString.
 
 <source lang="java">
+final double MILES_TO_METERS = 1609.34;
+double radius = 3 * MILES_TO_METERS; // radius must be in meters
 Point center = new Point(49.00934, 2.54808); // lat, lon
 Geodetic2DPoint pt = center.asGeodetic2DPoint();
 KmlOutputStream kos = new KmlOutputStream(new FileOutputStream("out.kml"));
 // You can also set the number of line segments for each circle
 // kos.setNumberCirclePoints(64) // default = 32
-final double MILES_TO_METERS = 1609.34;
-double radius = 3 * MILES_TO_METERS; // radius must be in meters
 Circle circle = new Circle(pt, radius);
 circle.setHint(HintType.LINE);
 Feature f = new Feature();
