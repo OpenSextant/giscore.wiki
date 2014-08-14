@@ -185,6 +185,25 @@ While most deprecated and deleted features from older KML specs are implemented 
 :For example a 'parent' element or attribute appearing in the Schema element is a legacy non-XML Schema compliant mechanism in KML 2.0 to alias KML features with user-defined element names also with user-defined child elements. This is correctly handled in import in that aliased elements are converted to Placemarks to be valid KML but the metadata is not auto-converted to ''ExtendedData'' fields.
 While some fine-grain customization may be lost or incomplete as in a few less common cases (e.g. NetworkLinkControl, Model, etc.), the core geospatial and temporal data is preserved in a common representation. The feature structure can be exported to standard formats (or user-defined ones) once the common representation is created programmatically or imported from existing sources.
 
+===== Writing a circle of given radius around a point =====
+
+Creating a circle in KML using Giscore is simple. You can set the center point and radius
+then set preference (or hint) whether want circle drawn as Polygons, LinearRing or LineString.
+
+<source lang="java">
+Point center = new Point(49.00934, 2.54808); // lat, lon
+Geodetic2DPoint pt = center.asGeodetic2DPoint();
+KmlOutputStream kos = new KmlOutputStream(new FileOutputStream("out.kml"));
+final double MILES_TO_METERS = 1609.34;
+double radius = 3 * MILES_TO_METERS; // radius must be in meters
+Circle circle = new Circle(pt, radius);
+circle.setHint(HintType.LINE);
+Feature f = new Feature();
+f.setGeometry(circle);
+kos.write(f);
+kos.close();
+</source>
+
 ===== Writing KML with gx: extensions =====
 
 Here is KML with elements in the Google extension namespace marked with the ''gx:'' prefix.
