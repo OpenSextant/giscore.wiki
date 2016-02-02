@@ -267,8 +267,8 @@ KmlReader reader = new KmlReader(url);
 // read all features from KML
 for (IGISObject gisObj; (gisObj = reader.read()) != null; ) {
   // do something with the gis object; e.g. check for Placemark, NetworkLink, etc.
-  if (obj instanceof Feature) {
-    Feature f = (Feature)obj;
+  if (gisObj instanceof Feature) {
+    Feature f = (Feature)gisObj;
     System.out.println(f.getName());
   }
 }
