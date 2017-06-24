@@ -311,7 +311,7 @@ if (!networkLinks.isEmpty()) {
 == Other Useful Reference Material ==
 *[http://www.opengeospatial.org/standards/kml KML's official documentation (OGC)]
 *[https://developers.google.com/kml/documentation/kmlreference Google's KML documentation] 
-*[https://productforums.google.com/forum/?hl=en#!forum/earth Google Earth/KML Help/How-To Forum]
+*[https://productforums.google.com/forum/#!categories/maps/google-earth Google Earth/KML Help/How-To Forum]
 *[http://stackoverflow.com/questions/tagged/kml KML Developer Support in StackOverflow]
 *Wikipedia has a good article on [http://en.wikipedia.org/wiki/Google_Earth Google Earth] and another on [http://en.wikipedia.org/wiki/Keyhole_Markup_Language KML] 
 *[http://www.googleearthhacks.com/ Google Earth Hacks] has many exciting KML files that point to various data sources
