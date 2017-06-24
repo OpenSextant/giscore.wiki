@@ -1,6 +1,6 @@
 == Description  ==
 
-'''GIScore''' provides the capability to perform streaming input and output of data from different file formats with an emphasis on GIS file formats&nbsp;such as ESRI Shapefiles or geo-databases (GDB) and&nbsp;[[KML|Google Earth KML/KMZ]]. As time went on it was extended to include other record oriented formats that included GIS information such as WKT, GeoRSS and GeoAtom. Additionally it has proven useful to support some non-GIS formats such as&nbsp;Dbf and CSV. 
+'''GIScore''' provides the capability to perform streaming input and output of data from different file formats with an emphasis on GIS file formats&nbsp;such as ESRI Shapefiles or geo-databases (GDB) and&nbsp;[[KML|Google Earth KML/KMZ]]. As time went on it was extended to include other record oriented formats that included GIS information such as WKT, GeoRSS and GeoAtom. Additionally, it has proven useful to support some non-GIS formats such as Dbf and CSV. 
 
 GIScore provides the mediation between these file formats by converting each format to an internal normalized form. 
 
@@ -130,7 +130,7 @@ public void testWriteReferencePointOutput(File shapeOutputDir) throws Exception 
 
 === KML  ===
 
-[http://www.google.com/earth/index.html Google Earth] data also known as [[KML]] data can likewise be created with GISFactory for most basic KML needs. Elements such as Placemark, GroundOverlay, NetworkLink, Point, LineString, Polygon, IconStyle, ListStyle, Schema, etc. are supported in addition to Google's gx: KML extensions.
+[http://www.google.com/earth/index.html Google Earth] data also known as [[KML]] data can likewise be created with GISFactory for most basic KML needs. Elements such as Placemark, GroundOverlay, NetworkLink, Point, LineString, Polygon, IconStyle, ListStyle, Schema, etc. are supported in addition to Google's [https://developers.google.com/kml/documentation/kmlreference#kmlextensions gx: KML extensions].
 
 :IGISInputStream kis = GISFactory.getInputStream(DocumentType.KML, is)
 :IGISOutputStream kos = GISFactory.getOutputStream(DocumentType.KML, os)
@@ -179,7 +179,7 @@ Support for creating KMZ output streams need to create ''KmzOutputStream'' objec
  kmzos.close();
 </pre>
 
-If more than basic KML or KMZ handling is needed then use the ''KmlReader'' and ''KmlWriter'' classes, which are wrappers for ''KmlInputStream ''and ''KmlOutputStream'', respectively, and do a lot of special handling.  ''KmlReader'' class transparently handles [[KML|KML]] and compressed KMZ files by file or URL along with fetching all NetworkLinks.  Likewise, a ''KmlWriter'' class handles creation of KML or KMZ files and optionally allow adding other files as entries in the KMZ (ZIP) file.  Most importantly ''KmlReader'' rewrites all the relative URLs such that they can be traced back to the correct URL and the appropriate resource fetched which would normally be tricky for nested KML/KMZ files and resources referenced within a KMZ file. All versions of KML specifications are imported so don't need to convert older 2.0 and 2.1 KML documents into the latest OGC KML 2.2 spec. The API takes care of most dirty details and conversions.
+If more than basic KML or KMZ handling is needed then use the ''KmlReader'' and ''KmlWriter'' classes, which are wrappers for ''KmlInputStream ''and ''KmlOutputStream'', respectively, and do a lot of special handling.  ''KmlReader'' class transparently handles [[KML|KML]] and compressed KMZ files by file or URL along with fetching all [https://developers.google.com/kml/documentation/kmlreference#networklink NetworkLinks].  Likewise, a ''KmlWriter'' class handles creation of KML or KMZ files and optionally allow adding other files as entries in the KMZ (ZIP) file.  Most importantly ''KmlReader'' rewrites all the relative URLs such that they can be traced back to the correct URL and the appropriate resource fetched which would normally be tricky for nested KML/KMZ files and resources referenced within a KMZ file. All versions of KML specifications are imported so don't need to convert older 2.0 and 2.1 KML documents into the latest OGC KML 2.2 spec. The API takes care of most dirty details and conversions.
 
 While most deprecated and deleted features from older KML specs are implemented to support importing of legacy KML data, KML output conforms to KML 2.2 schema so some deprecated/deleted features may not be preserved on output without some manual intervention.
 :For example a 'parent' element or attribute appearing in the Schema element is a legacy non-XML Schema compliant mechanism in KML 2.0 to alias KML features with user-defined element names also with user-defined child elements. This is correctly handled in import in that aliased elements are converted to Placemarks to be valid KML but the metadata is not auto-converted to ''ExtendedData'' fields.
